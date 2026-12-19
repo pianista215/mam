@@ -163,11 +163,16 @@ class PilotRecapCest
         $I->dontSeeElement('#yr-globe');
     }
 
-    public function recapIsNotLinkedFromTheMenu(\FunctionalTester $I)
+    public function recapIsNotLinkedFromTheMenuNorTheProfile(\FunctionalTester $I)
     {
         $I->amLoggedInAs(self::PILOT);
-        $I->amOnRoute('site/index');
 
-        $I->dontSeeElement('a[href*="pilot/recap"]');
+        $I->amOnRoute('pilot/index');
+        $I->seeResponseCodeIs(200);
+        $I->dontSeeElement('a[href*="recap"]');
+
+        $I->amOnRoute('pilot/view', ['id' => self::PILOT]);
+        $I->seeResponseCodeIs(200);
+        $I->dontSeeElement('a[href*="recap"]');
     }
 }
