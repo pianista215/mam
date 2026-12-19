@@ -134,8 +134,10 @@ class YearRecapControllerTest extends BaseUnitTest
         $email = $emails[0];
         $this->assertSame('TestAirlines: Your 2026 in the air', $email->getSubject());
         $html = $email->getSymfonyEmail()->getHtmlBody();
-        $this->assertStringContainsString('https://www.testairlines.com/pilot/recap', $html);
-        $this->assertStringContainsString('Visit here to see your year in review', $html);
+        $this->assertStringContainsString('Hello Pilot,', $html); // first name only
+        $this->assertStringContainsString('<a href="https://www.testairlines.com/pilot/recap">click here</a>', $html);
+        $this->assertStringContainsString('<p>https://www.testairlines.com/pilot/recap</p>', $html);
+        $this->assertStringContainsString('many more with us in 2027', $html);
     }
 
     public function testPilotOptionSendsASingleEmail()

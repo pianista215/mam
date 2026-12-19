@@ -109,9 +109,8 @@ class YearRecapController extends Controller
         try {
             $result = Yii::$app->mailer
                 ->compose('yearRecap', [
-                    'name' => $pilot->fullname,
+                    'name' => $pilot->name,
                     'year' => $year,
-                    'airlineName' => $airline,
                     'recapUrl' => $recapUrl,
                 ])
                 ->setFrom([ConfigHelper::getNoReplyMail() => $airline])
