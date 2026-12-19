@@ -268,7 +268,10 @@ $brand = Html::tag(
 
     <section class="yr-outro yr-reveal">
         <?= $brand ?>
-        <p><?= Yii::t('app', 'Thank you for flying with us in {year}. See you in {nextYear}!', ['year' => $year, 'nextYear' => $year + 1]) ?></p>
+        <p>
+            <?= Yii::t('app', 'Thank you for flying with us in {year}.', ['year' => $year]) ?><br>
+            <?= Yii::t('app', 'See you in {nextYear}!', ['nextYear' => $year + 1]) ?>
+        </p>
     </section>
 </div>
 <?php
