@@ -3,6 +3,7 @@
 namespace app\controllers;
 
 use app\helpers\LoggerTrait;
+use app\helpers\PilotYearRecap;
 use app\config\ConfigHelper as CK;
 use app\models\forms\ChangePasswordForm;
 use app\models\forms\ForgotPasswordForm;
@@ -45,7 +46,7 @@ class PilotController extends Controller
             [
                 'access' => [
                     'class' => AccessControl::class,
-                    'only' => ['view', 'create', 'update', 'delete', 'activate', 'activate-pilots', 'move'],
+                    'only' => ['view', 'create', 'update', 'delete', 'activate', 'activate-pilots', 'move', 'recap'],
                     'rules' => [
                         [
                             'allow' => true,
@@ -168,6 +169,51 @@ class PilotController extends Controller
             'earnedOther'        => $earnedOther,
             'studentCredentials' => $studentCredentials,
             'authorizedAircraft' => $authorizedAircraft,
+        ]);
+    }
+
+    /**
+     * Yearly recap ("Your year in the air") of the logged-in pilot for the current year.
+     * Only available during December and for pilots who have flown this year; otherwise
+     * it answers 404 explaining why. The link is sent by email (year-recap/send-emails).
+     *
+     * @return string
+     */
+    public function actionRecap()
+    {
+        $today = PilotYearRecap::today();
+        if (!PilotYearRecap::isAvailable($today)) {
+            return $this->renderRecapUnavailable(
+                Yii::t('app', 'The year in review is only available during the last month of the year')
+            );
+        }
+
+        $year = (int)$today->format('Y');
+        /** @var Pilot $pilot */
+        $pilot = Yii::$app->user->identity;
+
+        $recap = PilotYearRecap::build((int)$pilot->id, $year);
+        if ($recap === null) {
+            return $this->renderRecapUnavailable(
+                Yii::t('app', 'You have not flown any flights this year, so the year in review cannot be generated')
+            );
+        }
+
+        return $this->render('recap', [
+            'recap' => $recap,
+            'year' => $year,
+            'pilot' => $pilot,
+            'airlineName' => CK::getAirlineName(),
+        ]);
+    }
+
+    private function renderRecapUnavailable(string $message): string
+    {
+        Yii::$app->response->statusCode = 404;
+
+        return $this->render('recap-unavailable', [
+            'airlineName' => CK::getAirlineName(),
+            'message' => $message,
         ]);
     }
 

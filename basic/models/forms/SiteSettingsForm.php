@@ -26,6 +26,7 @@ class SiteSettingsForm extends Model
     public $no_reply_mail;
     public $support_mail;
     public $operations_mail;
+    public $site_url;
 
     public $x_url;
     public $instagram_url;
@@ -58,7 +59,7 @@ class SiteSettingsForm extends Model
         return [
             [['registration_start','registration_end','registration_start_location',
               'chunks_storage_path','images_storage_path','acars_releases_path','acars_installer_name',
-              'token_life_h','charter_ratio','airline_name','no_reply_mail','support_mail','operations_mail',
+              'token_life_h','charter_ratio','airline_name','no_reply_mail','support_mail','operations_mail','site_url',
               'x_url','instagram_url','facebook_url','statistics_email_list','statistics_email_language',
               'discord_webhook_url',
               'aircraft_type_resources_storage_path','aircraft_type_resources_limit_mb',
@@ -104,7 +105,7 @@ class SiteSettingsForm extends Model
 
             [['no_reply_mail','support_mail','operations_mail'], 'email'],
 
-            [['x_url','instagram_url','facebook_url'], 'url'],
+            [['x_url','instagram_url','facebook_url','site_url'], 'url'],
 
             ['statistics_email_list', 'email'],
 
@@ -133,6 +134,7 @@ class SiteSettingsForm extends Model
             'no_reply_mail' => Yii::t('app', 'No-reply email'),
             'support_mail' => Yii::t('app', 'Support email'),
             'operations_mail' => Yii::t('app', 'Operations email'),
+            'site_url' => Yii::t('app', 'Site URL'),
 
             'x_url' => Yii::t('app', 'X / Twitter URL'),
             'instagram_url' => Yii::t('app', 'Instagram URL'),
@@ -177,6 +179,7 @@ class SiteSettingsForm extends Model
             CK::NO_REPLY_MAIL,
             CK::SUPPORT_MAIL,
             CK::OPERATIONS_MAIL,
+            CK::SITE_URL,
             CK::X_URL,
             CK::INSTAGRAM_URL,
             CK::FACEBOOK_URL,

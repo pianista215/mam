@@ -1,0 +1,752 @@
+/**
+ * Year in review (pilot/recap)
+ *
+ * Colours follow the installation theme: the accent is taken from
+ * --mam-recap-accent (custom-template.css), the custom theme --brand, or the
+ * primary button colour, falling back to the Bootstrap blue.
+ */
+
+.year-recap {
+    --recap-accent: var(--mam-recap-accent, var(--brand, var(--mam-btn-primary-bg, #0d6efd)));
+    --recap-accent-dark: var(--mam-recap-accent-dark, var(--brand-dark, var(--mam-btn-primary-hover-bg, #0a58ca)));
+    --recap-night: #0d1321;
+    --recap-night-2: #1a2236;
+    --recap-text: var(--text-dark, var(--mam-body-color, #212529));
+    --recap-muted: var(--text-light, #6c757d);
+    --recap-radius: 1rem;
+
+    color: var(--recap-text);
+    padding-bottom: 2rem;
+}
+
+/* ============================================================================
+ * HERO
+ * ============================================================================ */
+
+.yr-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--recap-radius);
+    padding: 3rem 1.5rem 2.75rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(180deg, var(--recap-night-2) 0%, var(--recap-night) 100%);
+    border-bottom: 4px solid var(--recap-accent);
+    box-shadow: 0 0.75rem 2rem rgba(13, 19, 33, 0.25);
+}
+
+/* Subtle dotted texture fading towards the centre, so the text stays clean */
+.yr-hero-path {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.18;
+    background: radial-gradient(circle, #fff 1px, transparent 1.4px) 0 0 / 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, transparent 40%, #000 100%);
+    mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, transparent 40%, #000 100%);
+}
+
+.yr-hero > *:not(.yr-hero-path) {
+    position: relative;
+}
+
+.yr-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.yr-brand .fa-plane {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--recap-accent);
+    color: #fff;
+    font-size: 0.85rem;
+    transform: rotate(-30deg);
+}
+
+.yr-hero .yr-brand .fa-plane {
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.yr-kicker {
+    margin: 1.75rem 0 0.25rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.75;
+}
+
+.yr-hero-title {
+    font-size: clamp(2rem, 7vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin: 0 auto 1rem;
+    max-width: 16ch;
+}
+
+.yr-hero-compact .yr-hero-title {
+    font-size: clamp(1.6rem, 5vw, 2.5rem);
+    max-width: 22ch;
+}
+
+.yr-hero-pilot {
+    margin: 0;
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.yr-hero-license {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.15);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+/* ============================================================================
+ * GENERIC CARDS
+ * ============================================================================ */
+
+.yr-card {
+    display: block;
+    background: var(--bg-white, #fff);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: var(--recap-radius);
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+}
+
+a.yr-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+a.yr-card:hover {
+    color: inherit;
+    transform: translateY(-3px);
+    box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.1);
+}
+
+.yr-card-body {
+    padding: 1.25rem 1.4rem;
+}
+
+.yr-section-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 2.25rem 0 1rem;
+}
+
+.yr-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--recap-accent);
+    margin-bottom: 0.4rem;
+}
+
+.yr-big {
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.yr-sub {
+    font-weight: 600;
+    color: var(--text-medium, #495057);
+}
+
+.yr-muted {
+    color: var(--recap-muted);
+    font-size: 0.9rem;
+}
+
+.yr-muted-light {
+    color: rgba(255, 255, 255, 0.65);
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.yr-stat-line {
+    margin-top: 0.6rem;
+    font-weight: 700;
+    color: var(--recap-accent);
+}
+
+.yr-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.yr-link:hover {
+    color: var(--recap-accent);
+}
+
+.yr-flag {
+    height: 1.1rem;
+    width: auto;
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+.yr-btn {
+    border-radius: 999px;
+    padding: 0.5rem 1.5rem;
+}
+
+.yr-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+}
+
+/* ============================================================================
+ * KPIs
+ * ============================================================================ */
+
+.yr-kpis {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.yr-kpi {
+    position: relative;
+    overflow: hidden;
+    padding: 1.25rem 1rem;
+    border-radius: var(--recap-radius);
+    background: var(--bg-white, #fff);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.06);
+    text-align: center;
+}
+
+.yr-kpi::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--recap-accent), transparent);
+    opacity: 0.7;
+}
+
+.yr-kpi-icon {
+    color: var(--recap-accent);
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.yr-kpi-value {
+    font-size: clamp(1.6rem, 6vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.yr-kpi-label {
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--recap-muted);
+}
+
+.yr-kpi-note {
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+    color: var(--recap-accent);
+    font-weight: 600;
+}
+
+/* ============================================================================
+ * GLOBE
+ * ============================================================================ */
+
+.yr-globe-card {
+    margin-top: 1.5rem;
+    border-radius: var(--recap-radius);
+    color: #fff;
+    overflow: hidden;
+    background:
+        radial-gradient(70% 60% at 50% 55%, color-mix(in srgb, var(--recap-accent) 22%, transparent) 0%, transparent 70%),
+        linear-gradient(180deg, var(--recap-night-2) 0%, var(--recap-night) 100%);
+    box-shadow: 0 0.75rem 2rem rgba(13, 19, 33, 0.25);
+}
+
+.yr-globe-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.4rem 0;
+}
+
+.yr-globe-header h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0 0 0.2rem;
+}
+
+.yr-globe-zoom {
+    display: flex;
+    gap: 0.4rem;
+    flex-shrink: 0;
+}
+
+.yr-globe-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    transition: background 0.2s ease;
+}
+
+.yr-globe-btn:hover,
+.yr-globe-btn:focus-visible {
+    background: var(--recap-accent);
+    border-color: var(--recap-accent);
+}
+
+.yr-globe {
+    position: relative;
+    height: 360px;
+    /* Leave room at the sides so the page can be scrolled on touch screens */
+    margin: 0 1.5rem;
+    cursor: grab;
+}
+
+.yr-globe:active {
+    cursor: grabbing;
+}
+
+.yr-globe-message {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.yr-globe-tooltip {
+    padding: 0.35rem 0.6rem;
+    border-radius: 0.5rem;
+    background: rgba(13, 19, 33, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-size: 0.85rem;
+    line-height: 1.3;
+}
+
+.yr-globe-tooltip strong {
+    color: #fff;
+}
+
+.yr-globe-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    padding: 0.5rem 1rem 1.25rem;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.yr-globe-legend .fa-circle {
+    font-size: 0.6rem;
+    vertical-align: middle;
+    margin-right: 0.25rem;
+}
+
+.yr-dot-accent {
+    color: var(--recap-accent);
+}
+
+.yr-dot-light {
+    color: #fff;
+}
+
+/* ============================================================================
+ * FAVOURITES
+ * ============================================================================ */
+
+.yr-aircraft-image {
+    height: 140px;
+    background-color: var(--recap-night-2);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.yr-aircraft-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+.yr-aircraft-no-image .yr-card-body {
+    position: relative;
+    overflow: hidden;
+}
+
+.yr-aircraft-no-image .yr-card-body::after {
+    content: "\f072";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    top: 0.75rem;
+    right: 1rem;
+    font-size: 4.5rem;
+    line-height: 1;
+    color: var(--recap-accent);
+    opacity: 0.08;
+    transform: rotate(-30deg);
+    pointer-events: none;
+}
+
+.yr-runners-up {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    counter-reset: runner 1;
+}
+
+.yr-runners-up li {
+    counter-increment: runner;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.45rem 0;
+    font-size: 0.9rem;
+    border-bottom: 1px dashed rgba(0, 0, 0, 0.08);
+}
+
+.yr-runners-up li::before {
+    content: counter(runner);
+    color: var(--recap-muted);
+    font-weight: 700;
+    width: 1rem;
+}
+
+.yr-runners-up span {
+    flex: 1;
+    color: var(--recap-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.yr-runners-up em {
+    font-style: normal;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.yr-route-line {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.yr-route-plane {
+    flex: 1;
+    position: relative;
+    height: 1.5rem;
+    display: grid;
+    place-items: center;
+    color: var(--recap-accent);
+    min-width: 3rem;
+}
+
+.yr-route-plane::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 2px dashed color-mix(in srgb, var(--recap-accent) 45%, transparent);
+}
+
+.yr-route-plane i {
+    position: relative;
+    background: var(--bg-white, #fff);
+    padding: 0 0.4rem;
+}
+
+.yr-route-line-sm {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin: 0.25rem 0 0.35rem;
+}
+
+/* ============================================================================
+ * RECORDS
+ * ============================================================================ */
+
+.yr-record-time {
+    font-size: clamp(2.2rem, 8vw, 3rem);
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    margin: 0.25rem 0 0.5rem;
+}
+
+.yr-record-time small {
+    font-size: 0.45em;
+    font-weight: 700;
+    margin-left: 0.2rem;
+    color: var(--recap-muted);
+}
+
+.yr-record-long {
+    border-top: 4px solid var(--recap-accent);
+}
+
+.yr-record-short {
+    border-top: 4px solid color-mix(in srgb, var(--recap-accent) 45%, #fff);
+}
+
+/* ============================================================================
+ * MONTHS
+ * ============================================================================ */
+
+.yr-months-highlight {
+    margin-bottom: 1.25rem;
+}
+
+.yr-bars {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 0.3rem;
+    align-items: end;
+    height: 170px;
+}
+
+.yr-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+    min-width: 0;
+}
+
+.yr-bar-count {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--recap-muted);
+    min-height: 1rem;
+}
+
+.yr-bar-fill {
+    display: block;
+    width: 100%;
+    max-width: 2.25rem;
+    height: calc(var(--yr-bar) * 0.75);
+    min-height: 3px;
+    border-radius: 0.4rem 0.4rem 0.15rem 0.15rem;
+    background: color-mix(in srgb, var(--recap-accent) 30%, #e9ecef);
+    transform-origin: bottom;
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.yr-bar.is-busiest .yr-bar-fill {
+    background: linear-gradient(180deg, var(--recap-accent), var(--recap-accent-dark));
+}
+
+.yr-bar.is-busiest .yr-bar-count,
+.yr-bar.is-busiest .yr-bar-label {
+    color: var(--recap-accent);
+}
+
+.yr-bar-label {
+    margin-top: 0.35rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--recap-muted);
+}
+
+/* Narrow screens: only the initial of each month */
+@media (max-width: 575.98px) {
+    .yr-bar-label {
+        font-size: 0;
+    }
+
+    .yr-bar-label::after {
+        content: attr(data-initial);
+        font-size: 0.7rem;
+    }
+}
+
+/* ============================================================================
+ * FLIGHT TYPES
+ * ============================================================================ */
+
+.yr-chips {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.yr-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1rem;
+    border-radius: 999px;
+    background: var(--bg-white, #fff);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.05);
+}
+
+.yr-chip i {
+    color: var(--recap-accent);
+}
+
+.yr-chip-count {
+    font-weight: 800;
+    font-size: 1.15rem;
+}
+
+.yr-chip-label {
+    color: var(--recap-muted);
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.yr-chip.is-empty {
+    opacity: 0.5;
+}
+
+/* ============================================================================
+ * OUTRO
+ * ============================================================================ */
+
+.yr-outro {
+    text-align: center;
+    margin-top: 2.5rem;
+    color: var(--recap-muted);
+}
+
+.yr-outro p {
+    margin: 0.75rem 0 0;
+    font-size: 1.05rem;
+}
+
+/* ============================================================================
+ * REVEAL ANIMATIONS (enabled by year-recap.js)
+ * ============================================================================ */
+
+.year-recap.js-animate .yr-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: var(--yr-delay, 0ms);
+}
+
+.year-recap.js-animate .yr-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+.year-recap.js-animate .yr-months:not(.is-visible) .yr-bar-fill {
+    transform: scaleY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .year-recap .yr-reveal,
+    .year-recap .yr-bar-fill,
+    a.yr-card {
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+}
+
+/* ============================================================================
+ * RESPONSIVE
+ * ============================================================================ */
+
+@media (min-width: 576px) {
+    .yr-kpis {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .yr-chips {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .yr-grid-records {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 768px) {
+    .yr-hero {
+        padding: 4rem 2rem 3.5rem;
+    }
+
+    .yr-grid-favs {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .yr-globe {
+        height: 520px;
+        margin: 0;
+    }
+
+    .yr-bars {
+        gap: 0.6rem;
+        height: 200px;
+    }
+
+    .yr-bar-count,
+    .yr-bar-label {
+        font-size: 0.8rem;
+    }
+}
+
+@media (min-width: 992px) {
+    .yr-kpis {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .yr-grid-favs {
+        grid-template-columns: 1.3fr 1fr 1fr;
+    }
+
+    .yr-grid-favs .yr-aircraft {
+        grid-row: span 2;
+    }
+
+    .yr-grid-favs .yr-route {
+        grid-column: span 2;
+    }
+}

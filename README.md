@@ -235,6 +235,7 @@ Administrators can configure the site at `/admin/site-settings`. Available setti
 | **Airline name** | Name displayed throughout the site |
 | **No-reply email** | Sender address for automated emails |
 | **Support email** | Contact email for support |
+| **Site URL** | Public address of the site (e.g. `https://www.example.com`), used for the links of emails sent by cron jobs |
 | **Registration dates** | Start/end dates for pilot registration |
 | **Registration start airport** | Default location for new pilots |
 | **Social media URLs** | Links for X, Instagram, Facebook |
@@ -400,6 +401,42 @@ php yii statistics/consolidate
 **Records:**
 - Longest flight (by time)
 - Longest flight (by distance)
+
+## Year in Review Email (Cron)
+
+Each pilot has a page with the summary of their year at `/pilot/recap`. It is only available from December 1st to 31st and is not linked from the menu: pilots receive the link by email.
+
+### Requirements
+
+- Set **Site URL** in the admin panel (**Site Settings**). Cron jobs don't know the domain of the site, so without it no emails are sent
+- Configure SMTP (see [Email configuration](#email-configuration-smtp))
+
+### Cron setup
+
+```bash
+crontab -e
+```
+
+```cron
+# Year in review email (December 1st at 10:00)
+0 10 1 12 * cd /path/to/mam/basic && php yii year-recap/send-emails >> /var/log/mam/year-recap.log 2>&1
+```
+
+Any day of December works; outside December the command sends nothing. Schedule it **only once per year**: every run sends the email again to all the pilots.
+
+The email goes to active pilots with at least one finished flight in the current year, in the language set in **Site Settings > Statistics**. Flights pending validation don't count, so validate them before the email is sent.
+
+### Manual sending
+
+```bash
+cd basic
+
+# Send it to a single pilot (by id) to test it
+php yii year-recap/send-emails --pilot=5
+
+# Send it to every pilot with flights this year
+php yii year-recap/send-emails
+```
 
 ## Running tests
 
