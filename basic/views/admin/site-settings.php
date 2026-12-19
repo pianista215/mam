@@ -31,6 +31,7 @@ $this->title = Yii::t('app', 'Site Settings');
 <?= $form->field($model, 'no_reply_mail') ?>
 <?= $form->field($model, 'support_mail') ?>
 <?= $form->field($model, 'operations_mail') ?>
+<?= $form->field($model, 'site_url')->hint(Yii::t('app', 'Public address of the site (e.g. https://www.example.com). Used for the links of the emails sent by scheduled commands.')) ?>
 
 <h3><?= Yii::t('app', 'Registration Settings') ?></h3>
 <?= $form->field($model, 'registration_start')->input('date') ?>

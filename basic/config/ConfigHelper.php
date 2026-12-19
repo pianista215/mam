@@ -25,6 +25,7 @@ class ConfigHelper
     public const NO_REPLY_MAIL = 'no_reply_mail';
     public const SUPPORT_MAIL = 'support_mail';
     public const OPERATIONS_MAIL = 'operations_mail';
+    public const SITE_URL = 'site_url';
 
     // Footer
     public const X_URL = 'x_url';
@@ -132,6 +133,18 @@ class ConfigHelper
     public static function getOperationsMail(): string
     {
         return Config::get(self::OPERATIONS_MAIL) ?? 'operations@airlinename.com';
+    }
+
+    /**
+     * Public base URL of the site (e.g. https://www.example.com), without trailing slash.
+     * Used to build absolute links from console commands.
+     *
+     * @return string|null Base URL or null if not configured
+     */
+    public static function getSiteUrl(): ?string
+    {
+        $value = Config::get(self::SITE_URL);
+        return !empty($value) ? rtrim($value, '/') : null;
     }
 
     public static function getXUrl(): ?string

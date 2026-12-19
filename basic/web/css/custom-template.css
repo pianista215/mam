@@ -97,6 +97,15 @@
     --mam-breadcrumb-color: #6c757d;
     --mam-breadcrumb-active-color: #6c757d;
     --mam-breadcrumb-link-color: #0d6efd;
+
+    /* ========================================
+     * YEAR IN REVIEW (pilot/recap)
+     * ======================================== */
+
+    /* Accent colour of the year in review page and its globe
+     * (default: the theme --brand colour or the primary button colour) */
+    /* --mam-recap-accent: #0d6efd; */
+    /* --mam-recap-accent-dark: #0a58ca; */
 }
 
 /* ============================================================================
